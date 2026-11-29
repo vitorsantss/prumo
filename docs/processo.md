@@ -6,6 +6,8 @@ O Prumo é construído do jeito que ele mesmo propõe: em etapas pequenas, com d
 
 O trabalho anda em checkpoints com data fixa (milestones no GitHub). Tempo fixo, escopo variável: se o prazo aperta, corta-se escopo, não se estica a data. Todo checkpoint termina com algo que roda ou com decisões aceitas, nunca só com mais desenho.
 
+**Checkpoint termina em resultado conferível.** A promessa de todo checkpoint diz qual artefato ele produz e onde esse artefato fica no repositório, pra outra pessoa abrir e conferir: código que roda, testes que passam, a saída de uma tarefa. Provar que o fluxo andou não basta. ([origem](origem-das-regras.md#checkpoint-termina-em-resultado-conferível))
+
 | Checkpoint | Até | Pronto quando |
 | --- | --- | --- |
 | C0 · Decidir | 19/11/2026 | As decisões que destravam o código são ADRs aceitos |
@@ -18,7 +20,7 @@ Referência: Ryan Singer, *Shape Up*, cap. "Set Boundaries" · https://basecamp.
 
 ### Entregas em fila
 
-Trabalho que não é do produto (site, qualidade, automação, métricas) anda em **entregas**, também como milestones, numa fila com ordem. A entrega ganha prazo quando começa, e então segue a mesma regra dos checkpoints: tempo fixo, escopo variável.
+Trabalho que não é do produto (site, qualidade, automação, métricas) anda em **entregas**, também como milestones, numa fila com ordem. A entrega ganha prazo quando começa, e então segue as mesmas regras dos checkpoints: tempo fixo, escopo variável e resultado conferível no repositório.
 
 **Uma entrega em andamento por vez,** além do checkpoint do produto. A próxima só começa quando a atual fecha. O motivo é matemático: pela Lei de Little, L = λW, o trabalho em andamento (L) é a vazão (λ) vezes o tempo de ciclo (W); então o tempo de ciclo é o trabalho em andamento dividido pela vazão[^little]. Com a mesma vazão, cada frente aberta a mais atrasa todas. A pesquisa do DORA recomenda o mesmo na prática: limitar o que está em andamento e focar em terminar poucas tarefas de alta prioridade[^dora-wip].
 
