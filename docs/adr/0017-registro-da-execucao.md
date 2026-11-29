@@ -1,6 +1,6 @@
 # 0017 · Registro da execução versionado no repositório
 
-- **Status:** Proposto
+- **Status:** Aceito
 - **Data:** 2026-11-29
 
 ## Contexto
