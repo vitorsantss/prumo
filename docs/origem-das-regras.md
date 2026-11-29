@@ -17,6 +17,11 @@ Cada regra de pesquisa e de trabalho do [AGENTS.md](../AGENTS.md) nasceu de um e
 - **O que mudou:** a regra entrou no AGENTS.md. Onde a SPEC e o PLAN moram vai virar um ADR novo, e o validador de ADR vai listar no PR quais ADRs governam os arquivos alterados.
 - **Onde conferir:** seção Decisão do [ADR-0001](adr/0001-arquivos-como-fonte-da-verdade.md).
 
+## Checkpoint termina em resultado conferível
+- **O que aconteceu:** a promessa do C1 era rodar etapas numa tarefa real com um gate e gravar o uso. Ela foi cumprida, mas a tarefa não virou software: a etapa Entrega só juntava a tarefa e a SPEC num documento. E as saídas ficaram na máquina do mantenedor, fora do repositório. O fluxo andou, e ninguém conseguia conferir o que ele produziu.
+- **O que mudou:** a regra entrou no [processo](processo.md#checkpoints), valendo pra checkpoints e entregas. As saídas das execuções do C1 foram versionadas, e o C2 foi remoldado em volta de software entregue.
+- **Onde conferir:** a retrospectiva do C1 na issue-mãe ([#10](https://github.com/vitorsantss/prumo/issues/10)) e as saídas em [exemplos/rinha-2024q1/execucoes/](../exemplos/rinha-2024q1/execucoes/).
+
 ## Origem aponta pra evidência que mora no repositório
 - **O que aconteceu:** na revisão do PR #110, as regras diziam a origem com data solta ("em 16/11") e citavam "um link de decisão judicial" sem dizer qual, o que fazia parecer que o projeto estava num processo. A primeira correção trocou as datas por números de PR. A revisão seguinte notou que isso prende o Prumo ao GitHub: dentro de um arquivo, o próprio GitHub nem transforma número de issue em link[^autolink], e só o script do site faz essa conversão.
 - **O que mudou:** a regra e este arquivo.
