@@ -33,5 +33,5 @@ O primeiro caso de estudo vem de um desafio público, a [Rinha de Backend (ediç
 | 15/11/2026 | Primeiro esqueleto rodando, sem IA, pra estudo. |
 | 19/11/2026 | Decisões de base aceitas: o checkpoint C0 fecha com todos os ADRs decididos. |
 | 24/11/2026 | Primeira tarefa real com IA, de ponta a ponta: o checkpoint C1 fecha. |
-| agora | Três tarefas reais, com pesquisa, plano e gate de risco (checkpoint C2). |
+| agora | Uma tarefa chega por issue e vira código que passa nos testes, com plano e gate (checkpoint C2). |
 | depois | Usar em tarefas reais, medir custo e qualidade e só então dizer se funciona. |

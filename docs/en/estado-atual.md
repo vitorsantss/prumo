@@ -35,5 +35,5 @@ The first study case comes from a public challenge, the Brazilian [Rinha de Back
 | Nov 15, 2026 | First skeleton running, without AI, for study. |
 | Nov 19, 2026 | Foundational decisions accepted: checkpoint C0 closes with every ADR decided. |
 | Nov 24, 2026 | First real task with AI, end to end: checkpoint C1 closes. |
-| now | Three real tasks, with research, plan and a risk gate (checkpoint C2). |
+| now | A task arrives as an issue and becomes code that passes its tests, with a plan and a gate (checkpoint C2). |
 | next | Use it on real tasks, measure cost and quality, and only then say whether it works. |
