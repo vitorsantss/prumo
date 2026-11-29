@@ -8,6 +8,8 @@ Issue → Research → SPEC → PLAN → Código → Review (risco) → Entrega
 
 **Site e documentação:** https://prumo-docs.pages.dev · em estudo, ainda não pronto pra uso.
 
+O Prumo conduz tarefas de software, uma de cada vez, sobre um repositório seu, novo ou existente. O que ele produz é o diff de cada tarefa e o rastro de como chegou nele.
+
 A ideia: decidir sem IA sempre que der (regras, heurísticas), usar IA só onde o trabalho é aberto, medir os tokens de cada etapa e nunca deixar código arriscado passar sem revisão humana.
 
 ## Por que "Prumo"
@@ -64,7 +66,7 @@ Testes: `go test ./...`
 | --- | --- | --- |
 | C0 · Decidir | 19/11/2026 | ADRs das decisões que destravam o código |
 | C1 · Esqueleto andando | 03/12/2026 | CLI que roda 3 etapas numa tarefa real, com 1 gate manual |
-| C2 · Primeiro valor | 17/12/2026 | Research + PLAN + risk gate, usado em 3 tarefas |
+| C2 · Primeiro valor | 17/12/2026 | Uma tarefa da Rinha chega por issue e passa por SPEC → PLAN → Código até uma API que passa nos testes dos critérios de aceite; tarefa, rastro e diff versionados no repositório |
 
 As decisões de arquitetura ficam em [`docs/adr/`](docs/adr/) e o jeito de trabalhar em [`docs/processo.md`](docs/processo.md).
 

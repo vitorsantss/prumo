@@ -12,7 +12,7 @@ O trabalho anda em checkpoints com data fixa (milestones no GitHub). Tempo fixo,
 | --- | --- | --- |
 | C0 · Decidir | 19/11/2026 | As decisões que destravam o código são ADRs aceitos |
 | C1 · Esqueleto andando | 03/12/2026 | Uma CLI roda 3 etapas numa tarefa real, com 1 gate manual |
-| C2 · Primeiro valor | 17/12/2026 | Research + PLAN + risk gate usados em 3 tarefas reais |
+| C2 · Primeiro valor | 17/12/2026 | Uma tarefa da Rinha chega por issue e passa por SPEC → PLAN → Código até uma API que passa nos testes dos critérios de aceite, revisados no gate. A tarefa, o rastro de cada etapa e o diff ficam em `exemplos/rinha-2024q1/execucoes/`. Meta esticada: as 3 tarefas e o teste oficial da Rinha passando |
 
 Ideia nova não entra no checkpoint em andamento: vira issue com a label `ideia` e é avaliada no próximo.
 

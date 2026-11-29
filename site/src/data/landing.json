@@ -339,12 +339,12 @@
         "en": "now"
       },
       "pt": [
-        "Três tarefas reais",
-        "Pesquisa, plano e gate de risco em três tarefas reais (checkpoint C2)."
+        "Do plano ao código",
+        "Uma tarefa chega por issue e vira código que passa nos testes, com plano e gate (checkpoint C2)."
       ],
       "en": [
-        "Three real tasks",
-        "Research, plan and a risk gate on three real tasks (checkpoint C2)."
+        "From plan to code",
+        "A task arrives as an issue and becomes code that passes its tests, with a plan and a gate (checkpoint C2)."
       ],
       "tipo": "agora"
     },
