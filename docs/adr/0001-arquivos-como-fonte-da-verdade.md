@@ -1,6 +1,6 @@
 # 0001 · Arquivos em tasks/<id>/ como fonte da verdade
 
-- **Status:** Aceito (local e retenção detalhados no [ADR-0007](0007-modelo-de-execucao.md))
+- **Status:** Aceito (local e retenção detalhados no [ADR-0007](0007-modelo-de-execucao.md); a cópia versionada de cada execução está no [ADR-0017](0017-registro-da-execucao.md))
 - **Data:** 2026-11-14
 
 ## Contexto
