@@ -55,7 +55,9 @@ cd site
 npm run build
 npm run auditar
 ```
-O comando sobe o `astro preview`, audita a página inicial e cinco páginas da documentação no modo celular e no modo computador, e falha se alguma nota ficar abaixo de 90. Precisa do Chrome instalado; se ele não for achado, aponte o caminho em `CHROME_PATH`. Pra medir o site publicado, passe o endereço: `npm run auditar -- https://prumo-docs.pages.dev/`.
+O comando sobe o `astro preview`, audita a página inicial e cinco páginas da documentação no modo celular e no modo computador, e falha se alguma nota ficar abaixo de 90. Precisa do Chrome instalado; se ele não for achado, aponte o caminho em `CHROME_PATH`. Pra medir o site publicado, passe o endereço: `npm run auditar -- https://prumo-docs.pages.dev/`. Pra guardar os relatórios numa pasta conhecida, aponte `PRUMO_AUDITORIA_SAIDA`; além dos relatórios, ela recebe `notas.txt` (todas as notas) e `abaixo.txt` (o que ficou abaixo de 90).
+
+O site publicado também é auditado sozinho, pelo workflow `qualidade do site`, depois de cada publicação na `main` e uma vez por dia (ver [verificações automáticas](processo.md#verificações-automáticas)). O resultado fica na aba **Actions** do repositório: as notas no resumo da execução e os relatórios completos pra baixar.
 
 Também dá pra rodar à mão no Chrome: abra a página, `F12`, aba **Lighthouse**, **Analyze page load**.
 

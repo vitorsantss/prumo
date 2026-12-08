@@ -76,6 +76,9 @@ Antes da revisão humana, todo PR passa por verificações que rodam sozinhas. E
 | Referências da documentação | `ADR-0000` sem link, nota de rodapé citada e não definida (ou o contrário), link interno quebrado em `docs/` e no `AGENTS.md` | Trava o PR |
 | Números de issue | `#123` sem link | Só avisa, até o padrão de citação ([#121](https://github.com/vitorsantss/prumo/issues/121)) |
 | Links externos | Se os links de fora ainda abrem | Roda toda segunda e sob demanda, sem travar PR, porque site de terceiro fora do ar não é erro do PR |
+| Qualidade do site | `npm run auditar` (Lighthouse) no site publicado, nas mesmas páginas e modos da auditoria manual | Roda depois de cada publicação na `main`, todo dia às 06:23 (Fortaleza) e sob demanda, sem travar PR, porque mede o que já está no ar. As notas ficam no resumo e nas anotações da execução; nota abaixo de 90 falha a execução |
+
+A qualidade do site dispara quando o Cloudflare termina de publicar a `main`: o Cloudflare marca o commit com uma verificação chamada `Cloudflare Pages`, e o GitHub avisa o workflow quando ela termina[^check-run]. Mudança no próprio workflow ou no script da auditoria também roda no PR, pra testar a auditoria antes do merge.
 
 Pra rodar antes de abrir o PR:
 
@@ -85,6 +88,8 @@ node site/scripts/conferir-referencias.mjs --externos  # também abre os links d
 ```
 
 **O comando é do Prumo; só o gatilho é do GitHub.** Os arquivos em `.github/workflows/` dizem quando rodar. Numa troca de forja (GitLab, Forgejo), muda o gatilho e o comando continua o mesmo.
+
+[^check-run]: GitHub Docs, *Events that trigger workflows*, seção `check_run`: o evento só dispara se o workflow estiver na branch padrão e não dispara pra verificações criadas pelo próprio GitHub Actions · https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
 
 ## Onde as coisas moram
 

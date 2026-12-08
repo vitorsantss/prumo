@@ -1,0 +1,51 @@
+name: qualidade do site
+
+on:
+  check_run:
+    types: [completed]
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/qualidade-site.yml
+      - site/scripts/auditar.mjs
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qualidade-site-${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
+  cancel-in-progress: true
+
+jobs:
+  lighthouse:
+    if: >-
+      github.event_name != 'check_run' ||
+      (github.event.check_run.name == 'Cloudflare Pages' &&
+       github.event.check_run.conclusion == 'success' &&
+       github.event.check_run.check_suite.head_branch == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PRUMO_AUDITORIA_SAIDA: ${{ github.workspace }}/auditoria
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Lighthouse no site publicado
+        run: node site/scripts/auditar.mjs https://prumo-docs.pages.dev/
+      - name: Notas no resumo e nas anotações
+        if: always()
+        run: |
+          test -f auditoria/notas.txt || exit 0
+          { echo '```'; cat auditoria/notas.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice title=Lighthouse::$(sed ':a;N;$!ba;s/\n/%0A/g' auditoria/notas.txt)"
+          while read -r linha; do echo "::error title=Lighthouse abaixo de 90::$linha"; done < auditoria/abaixo.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lighthouse
+          path: auditoria/
+          retention-days: 30
