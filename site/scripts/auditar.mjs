@@ -1,5 +1,5 @@
 import { spawn, execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -8,11 +8,13 @@ const MODOS = ['mobile', 'desktop'];
 const MINIMO = 90;
 const base = (process.env.PRUMO_SITE_BASE ?? '/prumo').replace(/\/?$/, '/');
 const origem = process.argv[2] ?? `http://localhost:4321${base}`;
-const pasta = mkdtempSync(join(tmpdir(), 'prumo-auditoria-'));
+const pasta = process.env.PRUMO_AUDITORIA_SAIDA ?? mkdtempSync(join(tmpdir(), 'prumo-auditoria-'));
+mkdirSync(pasta, { recursive: true });
 
 const servidor = process.argv[2] ? null : spawn('npx', ['astro', 'preview', '--port', '4321'], { stdio: 'ignore' });
 if (servidor) await new Promise((pronto) => setTimeout(pronto, 3000));
 
+const notas = [];
 const abaixo = [];
 try {
   for (const pagina of PAGINAS) {
@@ -25,13 +27,17 @@ try {
         '--chrome-flags=--headless=new --no-sandbox',
       ], { stdio: 'ignore' });
       const { categories } = JSON.parse(readFileSync(saida, 'utf8'));
-      const notas = Object.values(categories).map((c) => [c.title, Math.round((c.score ?? 0) * 100)]);
-      console.log(`${(pagina || '/').padEnd(52)} ${modo.padEnd(8)} ${notas.map(([t, n]) => `${t} ${n}`).join(' · ')}`);
-      notas.filter(([, n]) => n < MINIMO).forEach(([t, n]) => abaixo.push(`${pagina || '/'} (${modo}): ${t} ${n}`));
+      const categoria = Object.values(categories).map((c) => [c.title, Math.round((c.score ?? 0) * 100)]);
+      const linha = `${(pagina || '/').padEnd(52)} ${modo.padEnd(8)} ${categoria.map(([t, n]) => `${t} ${n}`).join(' · ')}`;
+      console.log(linha);
+      notas.push(linha);
+      categoria.filter(([, n]) => n < MINIMO).forEach(([t, n]) => abaixo.push(`${pagina || '/'} (${modo}): ${t} ${n}`));
     }
   }
 } finally {
   servidor?.kill();
+  writeFileSync(join(pasta, 'notas.txt'), notas.join('\n') + '\n');
+  writeFileSync(join(pasta, 'abaixo.txt'), abaixo.map((l) => `${l}\n`).join(''));
 }
 
 if (abaixo.length) {
